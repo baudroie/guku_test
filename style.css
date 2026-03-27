@@ -1,0 +1,265 @@
+:root {
+  --viewport: 500;
+  /* -----font----- */
+  --zen-maru-gothic: "Zen Maru Gothic", sans-serif;
+  --zen-kaku-gothic: "Zen Kaku Gothic New", sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 600;
+  --font-weight-bold: 700;
+  /* -----size----- */
+  --font-size: 14px;
+  --wide-main: 500px;
+  /* --------other-------- */
+  --clover-dec-radius: 0.2rem;
+  --under-dashed: 0.25rem dashed var(--red);
+  --btn-radius: 3rem;
+  /* 丸みを強くして親しみやすく */
+  --btn-shadow: drop-shadow(0 0.5rem 0.5rem rgba(0, 0, 0, 0.2));
+
+  /* ------------------ONE-TECH Custom---------------- */
+  --font-family: var(--zen-maru-gothic);
+  /* ---mono-color--- */
+  --white: #fff;
+  --black: #333;
+  --text-color: #4a4a4a;
+
+  /* Actias Blue Theme */
+    --main:#0082c9;
+    --light:#e6f4fb;
+    --text:#0f172a;
+  /* Cyan Blue Accent - Using main brand color for consistency */
+
+  /* ---gradation-color--- */
+  --main-grad: linear-gradient(135deg, #0082c9, #00a0e9);
+  --btn-color: linear-gradient(90deg, #00a0e9, #0082c9);
+}
+
+/* responsive-setting */
+@media screen and (max-width: 500px) {
+  :root {
+    --font-size: calc(100vw * 10 / var(--viewport));
+    --wide-main: 100vw;
+  }
+}
+
+/* -----------base-------------- */
+html {
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+  color: var(--text-color);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Noto Sans JP', sans-serif;
+    color:#fff;
+    overflow-x:hidden;
+    transition: background 0.5s linear;
+    background:linear-gradient(180deg,#f8fcff,#eef7fc);
+    line-height:1.7;
+    display: flex;
+    justify-content: center;
+  }
+
+#main{
+  width: var(--wide-main);
+  position: relative;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+
+/* -----------
+　　　共通
+-------------- */
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
+section {
+  width: 100%;
+}
+
+/* -----------
+　　　個別
+-------------- */
+.event-logo {
+  display: flex;
+  text-align: right;
+  justify-content: flex-end;
+  padding: 10px;
+  background: white;
+}
+
+.event-logo-img {
+  height: 3rem;
+  width: auto;
+  display: block;
+}
+
+/* -----------event-hero-------------- */
+.event-hero{
+  color:white;
+  background-color: rgba(255,255,255,0.5);
+  background-blend-mode: lighten;
+  width: 100%;
+  position: relative;
+}
+.event-hero-video {
+  aspect-ratio: 16 / 9;
+}
+.event-hero-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.event-hero-inner{
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(2px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: rgba(255,255,255,0.7);
+}
+.event-hero-detail {
+  font-size: 20px;
+  border-radius: 8px;
+  position: absolute;
+  top: 10%;
+  left: 5%;
+  z-index: 1;
+}
+.event-hero-main{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-0.5px;
+  margin-bottom:18px;
+  line-height: 1.5;
+  background: linear-gradient(90deg, #22d3ee, #0082c9);
+  -webkit-background-clip:text;
+	-webkit-text-fill-color: transparent;
+}
+
+.event-hero-text{
+  color:var(--text);
+  font-size:14px;
+}
+
+.event-hero-en{
+  font-size: 18px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #ff8c00;
+}
+
+
+/* Section */
+.event-season:first-child{
+  margin-top: 50px;
+}
+.event-season { 
+  padding:30px 24px;
+}
+.event-calender {
+  margin-top: 30px;
+}
+.event-calender-title {
+  font-size: 16px;
+  text-align: center;
+  color: #333;
+  font-weight: bold;
+}
+.event-calender-schedule {
+  width: 100%;
+  margin-top: 10px;
+  text-align: center;
+}
+/* event Card */
+.event-season-title {
+    font-size: 25px;
+    font-weight: bold;
+}
+.event-season-detail {
+    padding: 10px 0;
+}
+.event-season-main {
+    font-size: 22px;
+    font-weight: bold;
+}
+.event-season-sub {
+    font-size: 16px;
+}
+.event-season-img {
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* Footer */
+.event-footer { text-align:center; padding:40px 20px; font-size:12px; opacity:0.6; }
+
+/* Fade Animation */
+.event-fade { opacity:0; transform:translateY(40px); transition:1s; }
+.event-fade.show { opacity:1; transform:translateY(0); }
+
+
+
+.foot-banner {
+  width: var(--wide-main);
+  height: 60px;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(5px);
+  position: fixed;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: 0.5s;
+  opacity: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 10px;
+  align-items: center;
+  z-index: 100;
+}
+
+.foot-banner.active {
+  opacity: 1;
+  bottom: 0rem;
+}
+
+.foot-banner-item {
+  width: 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.foot-banner-btn {
+  display: flex;
+  width: 55%;
+  background: var(--btn-color);
+  justify-content: center;
+  align-items: center;
+  color: var(--white);
+  font-weight: var(--font-weight-bold);
+  font-size: 13px;
+  border-radius: var(--btn-radius);
+  filter: var(--btn-shadow);
+  text-decoration: none;
+  transition: transform 0.2s;
+  padding: 10px;
+  height: auto;
+  margin: 0;
+}
